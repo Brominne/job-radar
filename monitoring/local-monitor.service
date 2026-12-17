@@ -1,0 +1,15 @@
+[Unit]
+Description=Local inference monitor (GPU / Ollama every 15 s) -> Quota Radar
+
+[Service]
+Type=simple
+WorkingDirectory=/home/administrator/workspace/quota-dashboard
+Environment=HOME=/home/administrator
+Environment=PATH=/usr/lib/wsl/lib:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m quota_dash.local_monitor
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=default.target

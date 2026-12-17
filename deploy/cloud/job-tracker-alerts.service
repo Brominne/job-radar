@@ -1,0 +1,12 @@
+[Unit]
+Description=Job Radar alerts: e-mail the alerts that are due now (only on the primary)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/job-tracker
+ExecStart=/usr/bin/python3 -m jobtracker.alerts send
+Nice=10
+TimeoutStartSec=15min

@@ -1,0 +1,15 @@
+{
+  "host": "0.0.0.0",
+  "port": 8092,
+  "llama_host": "127.0.0.1",
+  "llama_port": 18092,
+  "idle_vram_seconds": 30,
+  "ctx_size": 4096,
+  "max_upload_mb": 25,
+  "pin_ram": true,
+  "api_token": "<generate with: python -c \"import secrets;print(secrets.token_hex(32))\">",
+  "llama_server_bin": "C:\\Users\\Administrator\\qwen3-asr-service\\bin\\llama\\llama-server.exe",
+  "ffmpeg_bin": "C:\\Users\\Administrator\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe",
+  "model_path": "C:\\Users\\Administrator\\qwen3-asr-service\\models\\Qwen3-ASR-1.7B-Q8_0.gguf",
+  "mmproj_path": "C:\\Users\\Administrator\\qwen3-asr-service\\models\\mmproj-Qwen3-ASR-1.7B-Q8_0.gguf"
+}

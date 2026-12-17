@@ -1,0 +1,10 @@
+[Unit]
+Description=Check hourly which Job Radar sources are due (the schedule itself is per source, see jobtracker/crawl.py)
+
+[Timer]
+OnCalendar=*-*-* *:13:00
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

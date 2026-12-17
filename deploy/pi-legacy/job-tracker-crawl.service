@@ -1,0 +1,13 @@
+[Unit]
+Description=Job Tracker crawl (Singapore jobs, all sources, polite)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=orangepi
+WorkingDirectory=/home/orangepi/job-tracker
+ExecStart=/usr/bin/python3 -m jobtracker.crawl
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=10h

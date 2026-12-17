@@ -1,0 +1,370 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "title",
+  "locations",
+  "workplace_type",
+  "employment_type",
+  "level",
+  "min_years",
+  "degree",
+  "posted_date",
+  "job_family",
+  "track",
+  "std_level",
+  "tags",
+  "summary",
+  "issues"
+ ],
+ "properties": {
+  "title": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "locations": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     }
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "workplace_type": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "onsite",
+      "hybrid",
+      "remote",
+      "unknown",
+      null
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "employment_type": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "full_time",
+      "part_time",
+      "contract",
+      "intern",
+      "temporary",
+      "unknown",
+      null
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "level": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "intern",
+      "early",
+      "mid",
+      "advanced",
+      "director",
+      "unknown",
+      null
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "min_years": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "degree": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "enum": [
+      "none",
+      "associate",
+      "bachelor",
+      "master",
+      "phd",
+      "unknown",
+      null
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "posted_date": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "value",
+    "evidence"
+   ],
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "corrected",
+      "filled",
+      "unknown"
+     ]
+    },
+    "value": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "job_family": {
+   "type": "string",
+   "enum": [
+    "software-engineer",
+    "product-manager",
+    "data-scientist",
+    "product-designer",
+    "technical-program-manager",
+    "solution-architect",
+    "sales",
+    "hardware-engineer",
+    "data-analyst",
+    "trading-investment",
+    "customer-success",
+    "support",
+    "people",
+    "legal",
+    "compliance-risk",
+    "policy-trust-safety",
+    "finance",
+    "marketing",
+    "operations",
+    "it",
+    "admin",
+    "other"
+   ]
+  },
+  "track": {
+   "type": "string",
+   "enum": [
+    "ic",
+    "management"
+   ]
+  },
+  "std_level": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "summary": {
+   "type": "string"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

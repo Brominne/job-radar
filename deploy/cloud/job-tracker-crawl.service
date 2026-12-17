@@ -1,0 +1,13 @@
+[Unit]
+Description=Job Radar crawl: whatever is due now (each company once a day at its own time; backlogs in small batches)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/job-tracker
+ExecStart=/usr/bin/python3 -m jobtracker.crawl --due
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=2h

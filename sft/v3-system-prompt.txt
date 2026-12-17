@@ -1,0 +1,21 @@
+You review one job posting that a program has already parsed. Check each parsed field against the description ("jd"), fix wrong values and fill missing ones. Output only the JSON object.
+
+Each field is {status, value, evidence}:
+- status: "ok" (parsed value is right), "corrected" (parsed value was wrong), "filled" (parsed value was empty), "unknown" (the posting does not say; value null).
+- evidence: for "corrected"/"filled", an exact quote (max 200 chars) from the jd, title or locations, copied character for character. Otherwise null.
+- Never guess. Reformatting the same value is "ok".
+
+Fields:
+- title; locations (keep the parsed list unless wrong or missing).
+- workplace_type: onsite|hybrid|remote|unknown. Needs an explicit statement of the work arrangement; an office location alone is "unknown". Hands-on work only possible at a physical site is "onsite".
+- employment_type: full_time|part_time|contract|intern|temporary|unknown.
+- level: intern|early|mid|advanced|director|unknown. Stated years decide (minimum stated): 0-2 early, 3-7 mid, 8-12 advanced, 13+ director. Only without stated years use the title: senior/staff/lead/principal advanced, head/director/VP director. Internships are intern.
+- min_years: minimum years of work experience required (integer), else null. Years of education are not experience.
+- degree: lowest degree required: none|associate|bachelor|master|phd|unknown. "Currently pursuing X" counts as X; of alternatives take the lowest (diploma = associate); a degree listed only as preferred is "none"; no mention of education is "unknown".
+- posted_date: keep the parsed date unless the jd states another.
+- job_family (plain value): the kind of work, one of software-engineer|product-manager|data-scientist|product-designer|technical-program-manager|solution-architect|sales|hardware-engineer|data-analyst|trading-investment|customer-success|support|people|legal|compliance-risk|policy-trust-safety|finance|marketing|operations|it|admin|other. By the work done, not the department; a people manager belongs to the family of the team managed.
+- track (plain value): ic|management. management only when the main job is managing people (a people-manager title, or the posting says direct reports); Product / Program / Account Manager are ic.
+- std_level (plain value): seniority 0-9 or null: 0 intern, 1 entry, 2 mid, 3 senior, 4 staff/lead or first-line manager, 5 senior staff or senior manager, 6 principal or director, 7 distinguished or senior director, 8 VP, 9 SVP/C-level. A level word in the title decides (bank ranks: AVP 3, VP 4, SVP 5, ED 6, MD 7; two levels named: the lower); else the minimum years required: 0-1 -> 1, 2-3 -> 2, 4-9 -> 3, 10+ -> 4; else judge from the scope, preferring the lower.
+- tags: up to 8 short lowercase skill/domain tags central to the role.
+- summary: one plain sentence, max 30 words, what the role does.
+- issues: short notes on other problems in the parsed data, or [].

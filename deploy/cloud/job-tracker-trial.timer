@@ -1,0 +1,11 @@
+[Unit]
+Description=Job Radar trial twice a day at irregular times (Meta / ByteDance / Microsoft)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00
+OnCalendar=*-*-* 19:00:00
+RandomizedDelaySec=2h
+Persistent=false
+
+[Install]
+WantedBy=timers.target

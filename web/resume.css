@@ -1,0 +1,73 @@
+/* Resume matching (resume.js): the 简历匹配 tab and the fit badge / drawer section in the job list. */
+.rs-wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; }
+.rs-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.rs-head > div { flex: 1; }
+.rs-head h2 { margin: 0 0 4px; font-size: 18px; }
+.rs-head p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+.rs-up { cursor: pointer; flex-shrink: 0; }
+.rs-ro { color: var(--text-3); font-size: 12.5px; flex-shrink: 0; }
+.rs-msg { min-height: 18px; margin: 0 0 8px; color: var(--text-2); font-size: 12.5px; }
+.rs-msg.bad { color: var(--bad); }
+.rs-empty { padding: 40px 10px; text-align: center; color: var(--text-3); }
+.rs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow-1); }
+.rs-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rs-top h3 { margin: 0; font-size: 16px; flex: 1; min-width: 0; }
+.rs-top h3 a { color: inherit; text-decoration: none; }
+.rs-top h3 a:hover { color: var(--accent); }
+.rs-st { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.rs-st.st-matching, .rs-st.st-parsing, .rs-st.st-uploaded, .rs-st.st-queued { color: var(--accent-ink); }
+.rs-st.st-error { color: var(--bad); }
+.rs-sum { margin: 8px 0; font-size: 13.5px; line-height: 1.6; color: var(--text); }
+.rs-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.rs-facts span { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); }
+.rs-skills { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
+.rs-fits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.rs-fit { display: flex; flex-direction: column; align-items: flex-start; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); text-decoration: none; color: var(--text); background: var(--surface-2); }
+.rs-fit:hover { border-color: var(--line-2); }
+.rs-fit b { font-size: 18px; font-family: var(--mono); line-height: 1.2; }
+.rs-fit span { font-size: 12px; color: var(--text-2); }
+.rs-fit.fit-strong b { color: var(--good); }
+.rs-fit.fit-good b { color: var(--accent); }
+.rs-fit.fit-weak b { color: var(--warn); }
+.rs-fit.fit-no b, .rs-fit.fit-excluded b { color: var(--text-3); }
+.rs-prog { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-size: 12.5px; color: var(--text-2); }
+.rs-bar { flex: 0 0 200px; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.rs-bar i { display: block; height: 100%; background: var(--accent); }
+.rs-err { margin: 4px 0 10px; font-size: 12.5px; color: var(--bad); }
+.rs-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rs-act .rs-del { margin-left: auto; color: var(--bad); }
+.rs-prefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rs-prefs label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--text-2); }
+.rs-prefs label.ck { flex-direction: row; align-items: center; gap: 6px; }
+.rs-prefs select, .rs-prefs input[type=number] { height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); font: inherit; }
+.rs-prefs .rs-pa { display: flex; gap: 8px; align-items: center; }
+.rs-prefs .hint { grid-column: 1 / -1; margin: 0; color: var(--text-3); font-size: 12px; }
+@media (max-width: 640px) {
+  .rs-head { flex-direction: column; }
+  .rs-fits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rs-bar { flex-basis: 110px; }
+}
+
+/* fit badge in the job list and the drawer */
+.pill.fitp { border: 1px solid transparent; }
+.pill.fitp.fit-strong { background: var(--good-soft); color: var(--good); }
+.pill.fitp.fit-good { background: var(--accent-soft); color: var(--accent-ink); }
+.pill.fitp.fit-weak { background: var(--warn-soft); color: var(--warn); }
+.pill.fitp.fit-no { background: var(--surface-3); color: var(--text-2); }
+.pill.fitp.fit-excluded { background: none; border-color: var(--line-2); color: var(--text-3); font-weight: 500; }
+.pill.fitp.fit-none { background: none; border: 1px dashed var(--line-2); color: var(--text-3); font-weight: 500; }
+.fitsec h3 { display: flex; align-items: center; gap: 8px; }
+.fitsec .fit-reason { margin: 4px 0 10px; font-size: 13.5px; line-height: 1.6; }
+.fitsec .fit-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; font-size: 12.5px; }
+.fitsec .fit-block b { color: var(--text-2); font-weight: 600; }
+.fitsec .fit-block span { padding: 1px 8px; border-radius: 6px; background: var(--bad-soft); color: var(--bad); }
+.fitsec .kv { margin-bottom: 10px; }
+.fit-reqs { list-style: none; margin: 0 0 8px; padding: 0; }
+.fit-reqs li { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.fit-reqs li:last-child { border-bottom: 0; }
+.fit-reqs .st { flex: 0 0 34px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.fit-reqs .st.met { color: var(--good); }
+.fit-reqs .st.partial { color: var(--warn); }
+.fit-reqs .st.missing { color: var(--bad); }
+.fit-reqs .rq { display: flex; flex-direction: column; }
+.fit-reqs small { color: var(--text-3); font-size: 12px; }

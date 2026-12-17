@@ -1,0 +1,12 @@
+[Unit]
+Description=Job Radar: top up Levels.fyi pay data once the account's monthly quota is back (primary only; idle once done)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/job-tracker
+ExecStart=/usr/bin/python3 -m jobtracker.salary.levels_pull --wait-until 2027-01-01 --budget 400
+Nice=10
+TimeoutStartSec=60min

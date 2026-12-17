@@ -1,0 +1,8 @@
+[Unit]
+Description=Job Radar standby: dated daily backup of the replica (kept 30 days)
+
+[Service]
+Type=oneshot
+User=administrator
+WorkingDirectory=/home/administrator/job-tracker
+ExecStart=/home/administrator/job-tracker/deploy/standby-backup.sh

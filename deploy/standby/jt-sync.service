@@ -1,0 +1,11 @@
+[Unit]
+Description=Job Radar standby: pull the primary database (sqlite3_rsync over SSH)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=administrator
+WorkingDirectory=/home/administrator/job-tracker
+ExecStart=/home/administrator/job-tracker/deploy/standby-sync.sh
+TimeoutStartSec=20min

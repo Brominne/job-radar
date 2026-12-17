@@ -1,0 +1,47 @@
+{
+ "gold": {
+  "n": 205,
+  "of": 205,
+  "errors": 0,
+  "old_vs_opus": 98.0,
+  "old_vs_adapter": 99.9,
+  "job_family_vs_opus": 90.2,
+  "track_vs_opus": 97.6,
+  "std_level_vs_opus": 88.8,
+  "job_family_vs_adapter": 99.5,
+  "track_vs_adapter": 99.5,
+  "std_level_vs_adapter": 100.0,
+  "level_within_one": 97.1,
+  "sec_per_posting": 1.28
+ },
+ "test2": {
+  "n": 70,
+  "of": 70,
+  "errors": 0,
+  "old_vs_opus": 90.0,
+  "old_vs_adapter": 98.9,
+  "job_family_vs_opus": 87.1,
+  "track_vs_opus": 100.0,
+  "std_level_vs_opus": 84.3,
+  "job_family_vs_adapter": 98.6,
+  "track_vs_adapter": 100.0,
+  "std_level_vs_adapter": 95.7,
+  "level_within_one": 97.1,
+  "sec_per_posting": 1.41
+ },
+ "val": {
+  "n": 90,
+  "of": 90,
+  "errors": 0,
+  "old_vs_opus": 98.8,
+  "old_vs_adapter": 99.7,
+  "job_family_vs_opus": 90.0,
+  "track_vs_opus": 96.7,
+  "std_level_vs_opus": 83.3,
+  "job_family_vs_adapter": 98.9,
+  "track_vs_adapter": 100.0,
+  "std_level_vs_adapter": 98.9,
+  "level_within_one": 96.7,
+  "sec_per_posting": 1.26
+ }
+}

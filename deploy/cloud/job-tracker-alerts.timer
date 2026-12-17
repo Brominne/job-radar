@@ -1,0 +1,9 @@
+[Unit]
+Description=Check every 15 minutes which Job Radar alerts are due (each alert has its own schedule, Singapore time)
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

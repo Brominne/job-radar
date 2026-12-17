@@ -1,0 +1,10 @@
+[Unit]
+Description=Once a day, run the Levels.fyi top-up if it is due (job-tracker-levels.service; it stops by itself once done)
+
+[Timer]
+OnCalendar=*-*-* 10:23:00
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

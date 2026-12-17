@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the job tracker crawl twice a day
+
+[Timer]
+# Pi local time (Asia/Singapore). Off the hour, with a random delay on top.
+OnCalendar=*-*-* 05,17:23:00
+RandomizedDelaySec=20min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

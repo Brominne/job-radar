@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Radar · 新加坡</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%233461e6' stroke-width='3'/><circle cx='16' cy='16' r='5' fill='%233461e6'/></svg>">
+<script>try { var t = JSON.parse(localStorage.getItem("jt.prefs") || "{}").theme; if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>/* behind the cloud gateway the app lives under /jobs/; at a bare root (the standby) "/" is this app, so no gateway link */
+if (!/^\/[^/]+\//.test(location.pathname)) document.documentElement.classList.add("no-gw");</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="resume.css">
+</head>
+<body>
+<div class="rolebar" id="rolebar" hidden></div>
+<header class="top" id="top">
+  <a class="back-gw" href="/" title="返回 Lighthouse SG 网关" aria-label="返回网关"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10H4.5m0 0L9 5.5M4.5 10L9 14.5"/></svg><span>网关</span></a>
+  <span class="gw-sep" aria-hidden="true">/</span>
+  <a class="brand" href="#jobs" title="Job Radar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" opacity=".35"/><circle cx="12" cy="12" r="5.2" opacity=".65"/><path d="M12 12 18.6 5.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+    <b>Job Radar</b> <span>新加坡</span>
+  </a>
+  <nav class="tabs" id="tabs">
+    <a data-tab="jobs" href="#jobs">职位</a>
+    <a data-tab="resumes" href="#resumes" title="上传简历，本地模型按简历给每个职位打适配度">简历匹配</a>
+    <a data-tab="board" href="#board">看板<span class="badge" id="markedCount"></span></a>
+    <a data-tab="runs" href="#runs"><span><span class="w">抓取</span>日志</span></a>
+    <a data-tab="alerts" href="#alerts" title="按筛选条件订阅新职位，每天邮件提醒">提醒</a>
+    <a data-tab="excluded" href="#excluded" title="查过但没有接入的公司，以及原因">未接入</a>
+    <a data-tab="review" href="#review" title="AI 审核进度"><span><span class="w">AI </span>审核</span><i class="tdot" id="reviewDot" hidden></i></a>
+  </nav>
+  <div class="search" id="searchBox">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="q" type="search" placeholder="搜索职位、公司、部门、地点、技能…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="搜索">
+    <kbd>/</kbd>
+    <button class="ib qx" id="qClear" title="清空 (Esc)" aria-label="清空搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="top-r">
+    <span class="ro-pill" id="roPill" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>只读</span>
+    <a class="crawl" id="crawl" href="#runs" title="抓取状态"></a>
+    <button class="ib" id="themeBtn" title="切换主题"></button>
+    <button class="ib" id="helpBtn" title="快捷键 (?)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/></svg></button>
+  </div>
+</header>
+
+<main id="view-jobs" class="view jobs">
+  <aside class="side" id="side" aria-label="筛选"></aside>
+  <section class="main">
+    <div class="bar" id="bar">
+      <div class="bar-row">
+        <button class="btn ghost" id="sideBtn" title="显示 / 隐藏筛选栏"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><span class="lbl">筛选</span><span class="n" id="activeN"></span></button>
+        <div class="count" id="count"></div>
+        <span class="grow"></span>
+        <button class="btn ghost" id="groupBtn" title="按公司分组：每家先显示最靠前的几个，避免被职位多的公司刷屏"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6" rx="1.8"/><rect x="3.5" y="14" width="17" height="6" rx="1.8"/></svg><span class="lbl">按公司分组</span></button>
+        <button class="btn ghost" id="sumBtn" title="在每一行下面显示摘要和标签"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg><span class="lbl">摘要</span></button>
+        <label class="sel" title="排序"><select id="sort" aria-label="排序"></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></label>
+        <button class="btn ghost" id="alertBtn" title="把当前的筛选条件存成提醒：有符合条件的新职位时，每天早上发邮件"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="lbl">保存为提醒</span></button>
+        <button class="btn ghost" id="exportBtn" title="按当前筛选条件导出 CSV"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span class="lbl">导出 CSV</span></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="list" id="list" role="list"></div>
+    <div class="foot" id="foot"></div>
+  </section>
+</main>
+<main id="view-resumes" class="view runs resumes" hidden></main>
+<main id="view-board" class="view board" hidden></main>
+<main id="view-runs" class="view runs" hidden></main>
+<main id="view-review" class="view review" hidden></main>
+<main id="view-excluded" class="view runs excluded" hidden></main>
+<main id="view-alerts" class="view runs alerts" hidden></main>
+
+<div class="mask" id="smask" hidden style="z-index:55"></div>
+<div class="mask" id="mask" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="职位详情"></aside>
+<div class="peek" id="peek" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<div class="modal" id="alertDlg" hidden>
+  <div class="box" role="dialog" aria-label="保存为提醒">
+    <h3><span id="alertDlgTitle">保存为提醒</span><button class="ib" data-close title="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+    <label class="fld">名称<input id="alertName" maxlength="60" autocomplete="off"></label>
+    <div class="fld">推送时间（新加坡时间）
+      <div class="al-sched">
+        <select id="schedKind" aria-label="推送频率"><option value="daily">每天</option><option value="every">每隔</option><option value="weekly">每周</option></select>
+        <select id="schedDay" aria-label="星期"><option value="1">周一</option><option value="2">周二</option><option value="3">周三</option><option value="4">周四</option><option value="5">周五</option><option value="6">周六</option><option value="7">周日</option></select>
+        <select id="schedEvery" aria-label="间隔"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>6</option><option>8</option><option>12</option><option>24</option></select><span id="schedEveryU">小时</span>
+        <input id="schedTimes" value="08:30" placeholder="08:30, 18:00" aria-label="时间（HH:MM，多个用逗号分开）">
+      </div>
+    </div>
+    <div class="al-cond" id="alertCond"></div>
+    <p id="alertNote">到点时，把<b>上次推送之后新入库</b>、符合这些条件的职位发到你的邮箱；还在等 AI 审核的顺延到下一次（最多等 24 小时）；每个职位只发一次。之后可以在“提醒”页修改时间、暂停或删除。</p>
+    <div class="dlg-act"><button class="btn" data-close>取消</button><button class="btn primary" id="alertSave">保存</button></div>
+  </div>
+</div>
+<div class="modal" id="help" hidden>
+  <div class="box" role="dialog" aria-label="快捷键">
+    <h3>快捷键<button class="ib" data-close title="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+    <dl class="keys">
+      <dt><kbd>/</kbd></dt><dd>聚焦搜索框</dd>
+      <dt><kbd>Esc</kbd></dt><dd>关闭详情；否则清空搜索</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd> 或 <kbd>↓</kbd> <kbd>↑</kbd></dt><dd>在列表里上下移动；详情打开时切换上一个 / 下一个</dd>
+      <dt><kbd>Enter</kbd></dt><dd>打开当前职位的详情</dd>
+      <dt><kbd>s</kbd></dt><dd>收藏 / 取消收藏</dd>
+      <dt><kbd>x</kbd></dt><dd>不感兴趣（隐藏），可撤销</dd>
+      <dt><kbd>o</kbd></dt><dd>在新标签页打开原始页面</dd>
+      <dt><kbd>?</kbd></dt><dd>显示这个面板</dd>
+    </dl>
+    <p>搜索支持拼写容错（enginer → engineer）、任意词序、常见缩写（swe、pm、ml）和中文关键词（前端、实习、虾皮）。</p>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="resume.js"></script>
+</body>
+</html>

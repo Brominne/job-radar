@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily Job Radar backup
+
+[Timer]
+OnCalendar=*-*-* 03:41:00 Asia/Singapore
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+data/
+__pycache__/
+*.pyc
+design/sample/jobs-all.json
+*.db
+*.db-*
+*.gguf
+*.safetensors
+.env
+smtp.json
+review-lab/
+design/sample/
+design/preview/sample-v2/
+tests/fixtures/
+jobtracker/salary/web.json
+jobtracker/salary/model.json
